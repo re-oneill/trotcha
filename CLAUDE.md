@@ -1,6 +1,6 @@
 # トロッチャ（TROLL FISHING GACHA）あかとうだい編
 
-ReOneil Studio の釣りガチャゲーム。HTML5 / JavaScript の1ファイル試作版。
+ReOneil Studio の釣りガチャゲーム。HTML5 / JavaScript の試作版（ビルドなし 静的ファイルだけ PWA）。
 舞台は福岡県苅田町の実在の釣り場「赤灯台」。
 
 ## 芯（変えるときは理由を残す）
@@ -26,19 +26,35 @@ ReOneil Studio の釣りガチャゲーム。HTML5 / JavaScript の1ファイル
 ## データ
 - 潮：気象庁 推算潮位 苅田（KANDA, O3）2026年12月〜2027年1月を埋め込み それ以降は月の周期で延ばした「めやす」
 - 天気：Open-Meteo（苅田 33.80,131.00）公開ホストでのみ取得できる 試作プレビューでは「てんき ―」
-- 保存：localStorage（trotcha-bucket / trotcha-home / trotcha-snd）
+- 保存：localStorage（trotcha-bucket / trotcha-home / trotcha-rel / trotcha-lock / trotcha-snd）
 
 ## 絵
 - art/*.webp：Adobe Fireflyで生成したキャラ絵（キス ハゼ ボラ アラカブ コウイカ タコ ビアジョッキ+イイダコ）
 - 絵が未完成：あきかん かいそう ながぐつ からの ジョッキ（今はコード描画の仮絵）
 - プロンプトの型：Cute 3D CG chibi-style ... facing right, three-quarter view, plain white background, trading card game character render style, no text
 
+## ファイル構成
+- index.html：画面の骨組みと CSS（CSSは まだ index.html の中）
+- js/data.js：魚 レア度 時間帯 ポイント 潮（気象庁の表） 天気の取得
+- js/draw.js：キャンバス描画 マップ 釣り場 取り込み カードの絵 バケツ
+- js/sound.js：効果音 波の音 BGM
+- js/ui.js：画面と操作 移動 カード バケツ おしまい ずかん 表示の更新
+- js/main.js：状態 抽選 毎フレームのループ 起動 サービスワーカー登録
+- 読み込み順は data → draw → sound → ui → main 全部ふつうの script で 名前を共有している（モジュールではない）
+- ロード中に動くコードは 先に読まれたファイルの名前だけを使う 関数の中から後のファイルを呼ぶのは問題ない
+- PWA：manifest.webmanifest icons/ sw.js（オフラインでも開ける）
+- ファイルを変えて公開するときは sw.js の VERSION を上げる ファイルを増やしたら sw.js の CORE にも足す
+- 公開：GitHub Pages（main ブランチの ルート）.nojekyll で そのまま配信 URL は https://re-oneill.github.io/trotcha/
+
 ## 次にやること
-1. 1ファイルを整理して分割（データ 描画 音 UI）
-2. PWA化してGitHub Pagesなどに公開 URLで配る（天気もここで動く）
-3. 2027年2月以降の潮データを気象庁の表から追加
-4. ハズレ4種の絵
-5. ハヤト君に遊んでもらい 反応を見てから調整
+1. GitHub Pages を有効にする（Settings → Pages で main / root を選ぶ）公開URLで天気が出るか スマホでホーム画面に追加できるかを確かめる
+2. 2027年2月以降の潮データを気象庁の表から追加（2027年1月31日までしか実データがない）
+3. ハズレ4種の絵
+4. ハヤト君に遊んでもらい 反応を見てから調整
+5. 必要になったら CSS も index.html から分ける
+
+## やったこと
+- 2026年12月4日 1ファイルを data / draw / sound / ui / main に分割（見た目と動きは同じ） PWA化 GitHub Pages 用の形にした
 
 ## 未決定（Reoneillが決める）
 - キスのレア度（ゲームはコモン 以前のカードはアンコモン）
